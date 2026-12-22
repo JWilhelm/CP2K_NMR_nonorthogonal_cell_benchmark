@@ -1,0 +1,20 @@
+ Magnetic Susceptibility Tensor                                                  
+ CHI from SOFT J in 10^-30 J/T^2 units
+  XX =    95.2058  XY =    -0.0008  XZ =    -1.9707
+  YX =     1.5991  YY =   100.3311  YZ =     0.0053
+  ZX =    -1.9781  ZY =     0.0235  ZZ =   109.8658
+ CHI from LOCAL J in 10^-30 J/T^2 units
+  XX =     0.0000  XY =     0.0000  XZ =     0.0000
+  YX =     0.0000  YY =     0.0000  YZ =     0.0000
+  ZX =     0.0000  ZY =     0.0000  ZZ =     0.0000
+ Total CHI in 10^-30 J/T^2 units
+  XX =    95.2058  XY =     0.7991  XZ =    -1.9744
+  YX =     0.7991  YY =   100.3311  YZ =     0.0144
+  ZX =    -1.9744  ZY =     0.0144  ZZ =   109.8658
+ Total CHI in ppm-cgs units
+  XX =     5.7333  XY =     0.0481  XZ =    -0.1189
+  YX =     0.0481  YY =     6.0420  YZ =     0.0009
+  ZX =    -0.1189  ZY =     0.0009  ZZ =     6.6162
+
+  PV1=    5.7107  PV2=    6.0488  PV3=    6.6319
+  ISO=    6.1305          ANISO=    0.7522

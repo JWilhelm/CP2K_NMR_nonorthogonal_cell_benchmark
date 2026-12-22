@@ -1,0 +1,313 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 19:23:08.127
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login3
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               4086472
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                      aba92eb
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 19:03:44
+ CP2K| Program compiled on                                                login3
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                     EMSL_BASIS_SETS
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        nmr
+ GLOBAL| Run type                                                             LR
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526935252     526935252     526935252     526935252
+ MEMORY| MemFree             246901900     246901900     246902404     246902152
+ MEMORY| Buffers                   176           176           176           176
+ MEMORY| Cached              128738204     128738204     128738204     128738204
+ MEMORY| Slab                 35663320      35663320      35663320      35663320
+ MEMORY| SReclaimable         30798768      30798768      30798768      30798768
+ MEMORY| MemLikelyFree       396293500     396293500     396294004     396293752
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** WARNING in cell_methods.F:547 :: CELL%CANONICALIZE AUTO keeps the     ***
+ *** general input cell orientation. The cell matrix is not a lower        ***
+ *** triangle and does not conform to the program convention that A lies   ***
+ *** along the X-axis and B is in the XY plane. Set CELL%CANONICALIZE TRUE ***
+ *** to explicitly transform the cell and supported cell-dependent input   ***
+ *** to the canonical internal frame.                                      ***
+
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   2
+                             - Atoms:                                          9
+                             - Shell sets:                                    24
+                             - Shells:                                        30
+                             - Primitive Cartesian functions:                 57
+                             - Cartesian basis functions:                     57
+                             - Spherical basis functions:                     54
+
+  Maximum angular momentum of the orbital basis functions:                     2
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                              60
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-07
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       0.00E+00
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        --------------------------------------------------------
+                        No outer SCF
+
+ Extrapolation method: initial_guess
+
+ Number of electrons:                                                         30
+ Number of occupied orbitals:                                                 15
+ Number of molecular orbitals:                                                15
+
+ Number of orbital functions:                                                 54
+ Number of independent orbital functions:                                     54
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : DIIS                : direct inversion
+                                         in the iterative subspace
+                                         using   7 DIIS vectors
+                                         safer DIIS on
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT DIIS     0.15E+00    0.2     0.40688588      -216.3778289239 -2.16E+02
+     2 OT DIIS     0.15E+00    0.2     0.08516094      -227.9720282371 -1.16E+01
+     3 OT DIIS     0.15E+00    0.2     0.03983437      -228.6297837123 -6.58E-01
+     4 OT DIIS     0.15E+00    0.2     0.02559648      -228.8431272367 -2.13E-01
+     5 OT DIIS     0.15E+00    0.2     0.01780217      -228.9767534046 -1.34E-01
+     6 OT DIIS     0.15E+00    0.2     0.01166594      -229.0794842833 -1.03E-01
+     7 OT DIIS     0.15E+00    0.2     0.00717847      -229.1391440118 -5.97E-02
+     8 OT DIIS     0.15E+00    0.2     0.00490414      -229.1564208860 -1.73E-02
+     9 OT DIIS     0.15E+00    0.2     0.00513333      -229.1678571423 -1.14E-02
+    10 OT DIIS     0.15E+00    0.2     0.00253834      -229.1690779474 -1.22E-03
+    11 OT DIIS     0.15E+00    0.2     0.00167596      -229.1719390665 -2.86E-03
+    12 OT DIIS     0.15E+00    0.2     0.00120724      -229.1729619150 -1.02E-03
+    13 OT DIIS     0.15E+00    0.2     0.00072301      -229.1735819680 -6.20E-04
+    14 OT DIIS     0.15E+00    0.2     0.00051276      -229.1737842165 -2.02E-04
+    15 OT DIIS     0.15E+00    0.2     0.00040065      -229.1738981900 -1.14E-04
+    16 OT DIIS     0.15E+00    0.2     0.00022670      -229.1739362527 -3.81E-05
+    17 OT DIIS     0.15E+00    0.2     0.00018246      -229.1739529780 -1.67E-05
+    18 OT DIIS     0.15E+00    0.2     0.00013006      -229.1739665079 -1.35E-05
+    19 OT DIIS     0.15E+00    0.2     0.00008135      -229.1739750511 -8.54E-06
+    20 OT DIIS     0.15E+00    0.2     0.00005400      -229.1739780510 -3.00E-06
+    21 OT DIIS     0.15E+00    0.2     0.00003681      -229.1739792539 -1.20E-06
+    22 OT DIIS     0.15E+00    0.2     0.00002697      -229.1739797044 -4.51E-07
+    23 OT DIIS     0.15E+00    0.2     0.00001823      -229.1739799866 -2.82E-07
+    24 OT DIIS     0.15E+00    0.2     0.00001295      -229.1739801060 -1.19E-07
+    25 OT DIIS     0.15E+00    0.2     0.00000822      -229.1739801765 -7.04E-08
+    26 OT DIIS     0.15E+00    0.2     0.00000561      -229.1739802012 -2.47E-08
+    27 OT DIIS     0.15E+00    0.2     0.00000399      -229.1739802112 -1.00E-08
+    28 OT DIIS     0.15E+00    0.2     0.00000306      -229.1739802158 -4.59E-09
+    29 OT DIIS     0.15E+00    0.2     0.00000248      -229.1739802185 -2.68E-09
+    30 OT DIIS     0.15E+00    0.2     0.00000182      -229.1739802210 -2.52E-09
+    31 OT DIIS     0.15E+00    0.2     0.00000139      -229.1739802223 -1.31E-09
+    32 OT DIIS     0.15E+00    0.2     0.00000105      -229.1739802230 -7.37E-10
+    33 OT DIIS     0.15E+00    0.2     0.00000070      -229.1739802235 -4.97E-10
+    34 OT DIIS     0.15E+00    0.2     0.00000052      -229.1739802237 -1.76E-10
+    35 OT DIIS     0.15E+00    0.2     0.00000038      -229.1739802238 -9.94E-11
+    36 OT DIIS     0.15E+00    0.2     0.00000028      -229.1739802239 -5.41E-11
+    37 OT DIIS     0.15E+00    0.2     0.00000020      -229.1739802239 -2.81E-11
+    38 OT DIIS     0.15E+00    0.2     0.00000015      -229.1739802239 -1.40E-11
+    39 OT DIIS     0.15E+00    0.2     0.00000012      -229.1739802239 -6.62E-12
+    40 OT DIIS     0.15E+00    0.2     0.00000009      -229.1739802239 -3.67E-12
+
+  *** SCF run converged in    40 steps ***
+
+
+  Electronic density on regular grids:        -24.0353941787        5.9646058213
+  Core density on regular grids:               30.0000000000       -0.0000000000
+  Hard and soft densities (Lebedev):          -43.7738249734      -37.8092211315
+  Total Rho_soft + Rho1_hard - Rho1_soft      -29.9999980206
+  Total charge density (r-space):               0.0000019794
+  Total Rho_soft + Rho0_soft (g-space):        -0.0000031302
+
+  Overlap energy of the core charge distribution:               0.00000030848828
+  Self energy of the core charge distribution:               -227.19320443682193
+  Core Hamiltonian energy:                                    -15.83725575128325
+  Hartree energy:                                              65.16481121130164
+  Exchange-correlation energy:                                -12.79239777352754
+
+  GAPW| Exc from hard and soft atomic rho1:                   -15.23092157268151
+  GAPW| local Eh = 1 center integrals:                        -23.28501220939694
+
+  Total energy:                                              -229.17398022392126
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -229.173980223921262
+
+  Localization of ground state orbitals before starting linear response calculation
+
+ LOCALIZE| The spread relative to a set of orbitals is computed
+ LOCALIZE| Orbitals to be localized: All orbitals
+ LOCALIZE| If fractional occupation, fully occupied MOs are those 
+           within occupation tolerance of       0.00000001
+ LOCALIZE| Spread defined by the Berry phase operator 
+ LOCALIZE| Optimal unitary transformation generated by Jacobi algorithm
+  
+  Eigenvalues of the occupied subspace spin            1
+ ---------------------------------------------
+     -18.80757332    -18.75048872    -18.72154170     -0.93279038
+      -0.88034654     -0.84924069     -0.48971105     -0.44919732
+      -0.40528016     -0.34807571     -0.29016724     -0.25718432
+      -0.25186822     -0.20575480     -0.17587298
+ Fermi Energy [eV] :   -4.785747
+    Spread Functional     sum_in -w_i ln(|z_in|^2)    sum_in w_i(1-|z_in|^2)
+                          sum_in w_i(1-|z_in|^2)/n
+    Initial Spread (Berry) :               102.3581431782       85.1736877881
+                                             5.6782458525
+    Localization by iterative distributed Jacobi rotation
+                      Iteration            Functional         Tolerance   Time 
+    Localization  for spin   1 converged in     20 iterations
+    Spread Functional     sum_in -w_i ln(|z_in|^2)    sum_in w_i(1-|z_in|^2)
+                          sum_in w_i(1-|z_in|^2)/n
+    Total Spread (Berry) :                  20.7999288966       20.0516123463
+                                             1.3367741564
+
+ WANNIER CENTERS for spin  1
+
+                 --------------- Centers ---------------    --- Spreads ---
+    state      1      3.875143   -3.874624    0.000002         0.057837
+    state      2     -0.000127    0.000137    0.000381         0.058077
+    state      3     -3.875327    3.875327    0.000010         0.058018
+    state      4     -3.759062    4.875707    0.000709         1.707585
+    state      5      4.749255   -3.334550    0.000699         1.732025
+    state      6     -4.875554    3.759085    0.000709         1.707356
+    state      7     -0.681453    0.682697    0.007958         1.714209
+    state      8     -3.654419    3.654527    0.505936         1.742231
+    state      9     -3.657378    3.657484   -0.505175         1.737355
+    state     10      3.846785   -4.166929    0.509529         1.678973
+    state     11      0.162571   -0.161923    0.995496         1.725537
+    state     12      3.841019   -4.155709   -0.507879         1.715071
+    state     13      3.189415   -3.158987    0.007898         1.683028
+    state     14     -0.208920   -0.505433   -0.216473         1.739269
+    state     15      0.507680    0.207960   -0.217613         1.743359
+
+ ===============================================================================
+                        START LINRES CALCULATION
+ ===============================================================================
+
+ LINRES| Properties to be calculated:
+                                                             NMR Chemical Shift
+ LINRES|                                                         LOCALIZED PSI0
+ LINRES| Optimization algorithm                             Conjugate Gradients
+ LINRES| Preconditioner                                                FULL_ALL
+ LINRES| EPS                                                            1.0E-10
+ LINRES| MAX_ITER                                                           100
+
+  Total energy ground state:                                -229.17398022392288
+
+                   *** Start current Calculation ***
+
+         Inizialization of the current environment
+
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \                                                                      *
+ * [ABORT]      The induced current with GAUGE ATOM is implemented only for    *
+ *  \___/        orthorhombic cells with A, B, C along x, y, z. Use GAUGE      *
+ *    |                    R_AND_STEP_FUNCTION for other cells.                *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                           qs_linres_current_utils.F:692 *
+ *******************************************************************************
+
+
+ ===== Routine Calling Stack ===== 
+
+            4 current_env_init
+            3 linres_calculation_low
+            2 linres_calculation
+            1 CP2K

@@ -1,0 +1,43 @@
+ Shielding atom at atomic positions. # tensors printed      3                    
+     1O  O          8.692740       9.873819      11.054898
+ SIGMA from SOFT J
+  XX =    13.9200  XY =    -0.0007  XZ =     3.5339
+  YX =    -0.0009  YY =   -23.9379  YZ =    -0.0006
+  ZX =     3.5400  ZY =     0.0028  ZZ =   -12.4320
+ SIGMA from LOCAL J
+  XX =   267.4107  XY =    -0.0004  XZ =     2.0679
+  YX =    -0.0005  YY =   249.5371  YZ =    -0.0003
+  ZX =     2.0631  ZY =     0.0008  ZZ =   252.0627
+ SIGMA TOTAL
+  XX =   281.2883  XY =    -0.0011  XZ =     5.5847
+  YX =    -0.0622  YY =   225.6487  YZ =    -0.0009
+  ZX =     5.5866  ZY =     0.0035  ZZ =   239.7507
+  ISOTROPY =     248.8959  ANISOTROPY =      49.6957
+     2H  H         10.123263      10.981199      11.243870
+ SIGMA from SOFT J
+  XX =    21.0473  XY =     1.9255  XZ =     0.8296
+  YX =    -2.3097  YY =    15.1339  YZ =    -0.3069
+  ZX =     0.8286  ZY =     0.2537  ZZ =    14.8237
+ SIGMA from LOCAL J
+  XX =    19.0915  XY =     2.6210  XZ =     0.5451
+  YX =     4.3024  YY =    18.9016  YZ =     0.6910
+  ZX =     0.3890  ZY =     0.3210  ZZ =    15.9762
+ SIGMA TOTAL
+  XX =    40.0964  XY =     4.5464  XZ =     1.3577
+  YX =     1.9318  YY =    34.0850  YZ =     0.3841
+  ZX =     1.2010  ZY =     0.5746  ZZ =    30.9199
+  ISOTROPY =      35.0338  ANISOTROPY =       9.9731
+     3H  H          7.262218      10.981199      10.865925
+ SIGMA from SOFT J
+  XX =    21.0474  XY =    -1.9254  XZ =     0.8296
+  YX =     2.3098  YY =    15.1340  YZ =     0.3069
+  ZX =     0.8283  ZY =    -0.2545  ZZ =    14.8238
+ SIGMA from LOCAL J
+  XX =    19.0914  XY =    -2.6210  XZ =     0.5451
+  YX =    -4.3025  YY =    18.9015  YZ =    -0.6910
+  ZX =     0.3891  ZY =    -0.3209  ZZ =    15.9762
+ SIGMA TOTAL
+  XX =    40.0964  XY =    -4.5464  XZ =     1.3577
+  YX =    -2.0536  YY =    34.0850  YZ =    -0.3842
+  ZX =     1.2009  ZY =    -0.5756  ZZ =    30.9199
+  ISOTROPY =      35.0338  ANISOTROPY =      10.0392

@@ -1,0 +1,260 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 19:36:44.150
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login3
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               4193630
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                      aba92eb
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 19:03:44
+ CP2K| Program compiled on                                                login3
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                      GTH_BASIS_SETS
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        nmr
+ GLOBAL| Run type                                                             LR
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526935252     526935252     526935252     526935252
+ MEMORY| MemFree             250489272     250489272     250489272     250489272
+ MEMORY| Buffers                   176           176           176           176
+ MEMORY| Cached              128881276     128881276     128881276     128881276
+ MEMORY| Slab                 35646200      35646200      35646200      35646200
+ MEMORY| SReclaimable         30782500      30782500      30782500      30782500
+ MEMORY| MemLikelyFree       399935244     399935244     399935244     399935244
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   1
+                             - Atoms:                                          8
+                             - Shell sets:                                    16
+                             - Shells:                                        40
+                             - Primitive Cartesian functions:                 40
+                             - Cartesian basis functions:                    112
+                             - Spherical basis functions:                    104
+
+  Maximum angular momentum of- Orbital basis functions:                        2
+                             - Local part of the GTH pseudopotential:          2
+                             - Non-local part of the GTH pseudopotential:      0
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                              60
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-07
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        --------------------------------------------------------
+                        Mixing method:                           DIRECT_P_MIXING
+                        --------------------------------------------------------
+                        No outer SCF
+
+ Extrapolation method: initial_guess
+
+ Number of electrons:                                                         32
+ Number of occupied orbitals:                                                 16
+ Number of molecular orbitals:                                                16
+
+ Number of orbital functions:                                                104
+ Number of independent orbital functions:                                    104
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.6     0.77468822       -46.9553288434 -4.70E+01
+     2 P_Mix/Diag. 0.40E+00    1.1     0.49815187       -46.0732225284  8.82E-01
+     3 P_Mix/Diag. 0.40E+00    1.1     0.32183628       -45.5242409169  5.49E-01
+     4 P_Mix/Diag. 0.40E+00    1.1     0.20973627       -45.1899431419  3.34E-01
+     5 P_Mix/Diag. 0.40E+00    1.1     0.13458654       -44.9881721497  2.02E-01
+     6 P_Mix/Diag. 0.40E+00    1.1     0.08538750       -44.8668291250  1.21E-01
+     7 DIIS/Diag.  0.56E-03    1.1     0.05663142       -44.7939613580  7.29E-02
+     8 DIIS/Diag.  0.61E-04    1.1     0.00004855       -44.6846272561  1.09E-01
+     9 DIIS/Diag.  0.60E-04    1.1     0.00056609       -44.6846272595 -3.39E-09
+    10 DIIS/Diag.  0.11E-03    1.1     0.00077712       -44.6846272915 -3.20E-08
+    11 DIIS/Diag.  0.11E-04    1.1     0.00008101       -44.6846273838 -9.22E-08
+    12 DIIS/Diag.  0.17E-05    1.1     0.00001080       -44.6846273865 -2.70E-09
+    13 DIIS/Diag.  0.17E-07    1.1     0.00000015       -44.6846273865 -3.82E-11
+    14 DIIS/Diag.  0.35E-08    1.1     8.1224E-09       -44.6846273865  2.13E-14
+
+  *** SCF run converged in    14 steps ***
+
+
+  Electronic density on regular grids:        -32.0000000000        0.0000000000
+  Core density on regular grids:               32.0000000000       -0.0000000000
+  Total charge density on r-space grids:       -0.0000000000
+  Total charge density g-space grids:          -0.0000000000
+
+  Overlap energy of the core charge distribution:               0.00000009016136
+  Self energy of the core charge distribution:               -106.80791246189882
+  Core Hamiltonian energy:                                     35.66821433175386
+  Hartree energy:                                              40.63322825016687
+  Exchange-correlation energy:                                -14.17815759668573
+
+  Total energy:                                               -44.68462738650246
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -44.684627386502463
+
+  Localization of ground state orbitals before starting linear response calculation
+
+ LOCALIZE| The spread relative to a set of orbitals is computed
+ LOCALIZE| Orbitals to be localized: All orbitals
+ LOCALIZE| If fractional occupation, fully occupied MOs are those 
+           within occupation tolerance of       0.00000001
+ LOCALIZE| Spread defined by the Berry phase operator 
+ LOCALIZE| Optimal unitary transformation generated by Jacobi algorithm
+    Spread Functional     sum_in -w_i ln(|z_in|^2)    sum_in w_i(1-|z_in|^2)
+                          sum_in w_i(1-|z_in|^2)/n
+    Initial Spread (Berry) :              1560.9566469844       35.1461990822
+                                             2.1966374426
+    Localization by iterative distributed Jacobi rotation
+                      Iteration            Functional         Tolerance   Time 
+    Localization  for spin   1 converged in     17 iterations
+    Spread Functional     sum_in -w_i ln(|z_in|^2)    sum_in w_i(1-|z_in|^2)
+                          sum_in w_i(1-|z_in|^2)/n
+    Total Spread (Berry) :               -1334.8245325680        5.5510351846
+                                             0.3469396990
+
+ WANNIER CENTERS for spin  1
+
+                 --------------- Centers ---------------    --- Spreads ---
+    state      1      4.212913    2.527747    2.527747       -89.558161
+    state      2     -3.714068   -1.175465   -1.721985       -83.419366
+    state      3     -1.341423   -0.509699    0.036821       -83.419374
+    state      4     -2.527745   -5.898071   -2.527745       -76.840796
+    state      5      4.212908    2.527744    2.527744       -79.393875
+    state      6      3.587944    6.388644    3.035393       -83.108376
+    state      7     -1.902780   -1.333153    2.020097       -83.108376
+    state      8     -1.902781   -4.703480   -1.350231       -83.108374
+    state      9     -2.527748   -2.527748   -2.527746       -88.563947
+    state     10     -1.341423   -3.880025   -3.333505       -83.419365
+    state     11      3.587943    3.018316   -0.334933       -83.108376
+    state     12     -2.527748   -0.842586   -0.842583       -89.558156
+    state     13      3.026587    2.194862    1.648343       -83.419372
+    state     14      4.212911    0.842585    0.842583       -88.563944
+    state     15     -2.527745   -2.527745    0.842582       -76.840797
+    state     16     -2.527745   -0.842582   -0.842582       -79.393878
+
+ ===============================================================================
+                        START LINRES CALCULATION
+ ===============================================================================
+
+ LINRES| Properties to be calculated:
+                                                             NMR Chemical Shift
+ LINRES|                                                         LOCALIZED PSI0
+ LINRES| Optimization algorithm                             Conjugate Gradients
+ LINRES| Preconditioner                                                FULL_ALL
+ LINRES| EPS                                                            1.0E-08
+ LINRES| MAX_ITER                                                           100
+
+  Total energy ground state:                                 -44.68462738650248
+
+                   *** Start current Calculation ***
+
+         Inizialization of the current environment
+
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \                                                                      *
+ * [ABORT]      The induced current with GAUGE ATOM is implemented only for    *
+ *  \___/        orthorhombic cells with A, B, C along x, y, z. Use GAUGE      *
+ *    |                    R_AND_STEP_FUNCTION for other cells.                *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                           qs_linres_current_utils.F:692 *
+ *******************************************************************************
+
+
+ ===== Routine Calling Stack ===== 
+
+            4 current_env_init
+            3 linres_calculation_low
+            2 linres_calculation
+            1 CP2K

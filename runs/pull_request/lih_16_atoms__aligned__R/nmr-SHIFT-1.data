@@ -1,0 +1,97 @@
+ Shielding atom at atomic positions. # tensors printed     16                    
+     1Li  Li         0.000000       0.000000       0.000000
+ SIGMA TOTAL
+  XX =    -1.1757  XY =    -9.0757  XZ =     3.0707
+  YX =     0.3993  YY =    52.6589  YZ =    -0.4457
+  ZX =     3.0716  ZY =    -9.0845  ZZ =    -1.2052
+  ISOTROPY =      16.7593  ANISOTROPY =      55.0566
+     2Li  Li         3.858821       3.858821       0.000000
+ SIGMA TOTAL
+  XX =    18.0728  XY =   -25.2326  XZ =     3.0707
+  YX =     0.3993  YY =    52.6631  YZ =    -0.4457
+  ZX =     3.0716  ZY =   -23.7723  ZZ =    18.0551
+  ISOTROPY =      29.5970  ANISOTROPY =      46.1089
+     3Li  Li         3.858821       0.000000       3.858821
+ SIGMA TOTAL
+  XX =    -1.1785  XY =   -15.0512  XZ =     3.0707
+  YX =     0.3993  YY =    52.6577  YZ =    -0.4457
+  ZX =     3.0716  ZY =   -15.0609  ZZ =    -1.2136
+  ISOTROPY =      16.7552  ANISOTROPY =      57.0779
+     4Li  Li         0.000000       7.717642       0.000000
+ SIGMA TOTAL
+  XX =    26.9809  XY =    -4.4625  XZ =     3.0707
+  YX =     0.3993  YY =    52.6556  YZ =    -0.4457
+  ZX =     3.0716  ZY =    -4.4493  ZZ =    26.9166
+  ISOTROPY =      35.5177  ANISOTROPY =      26.3633
+     5Li  Li         3.858821      11.576462       0.000000
+ SIGMA TOTAL
+  XX =     7.6837  XY =    11.6924  XZ =     3.0707
+  YX =     0.3993  YY =    52.6593  YZ =    -0.4457
+  ZX =     3.0716  ZY =     5.7132  ZZ =     7.6518
+  ISOTROPY =      22.6649  ANISOTROPY =      46.4865
+     6Li  Li         0.000000       3.858821       3.858821
+ SIGMA TOTAL
+  XX =     6.5580  XY =   -23.7820  XZ =     3.0707
+  YX =     0.3993  YY =    52.6551  YZ =    -0.4457
+  ZX =     3.0716  ZY =   -25.2212  ZZ =     6.5397
+  ISOTROPY =      21.9176  ANISOTROPY =      55.2992
+     7Li  Li         3.858821       7.717642       3.858821
+ SIGMA TOTAL
+  XX =    26.9713  XY =    -3.0138  XZ =     3.0707
+  YX =     0.3993  YY =    52.6579  YZ =    -0.4457
+  ZX =     3.0716  ZY =    -3.0000  ZZ =    26.9244
+  ISOTROPY =      35.5179  ANISOTROPY =      26.0159
+     8Li  Li         0.000000      11.576462       3.858821
+ SIGMA TOTAL
+  XX =    19.2169  XY =     5.7159  XZ =     3.0707
+  YX =     0.3993  YY =    52.6545  YZ =    -0.4457
+  ZX =     3.0716  ZY =    11.6880  ZZ =    19.1739
+  ISOTROPY =      30.3484  ANISOTROPY =      35.3730
+     9H  H          3.858821       0.000000       0.000000
+ SIGMA TOTAL
+  XX =    60.5574  XY =    -6.4168  XZ =     3.0707
+  YX =     0.3993  YY =    79.6720  YZ =    -0.4457
+  ZX =     3.0716  ZY =    -9.6373  ZZ =    60.5219
+  ISOTROPY =      66.9171  ANISOTROPY =      21.9675
+    10H  H          0.000000       3.858821       0.000000
+ SIGMA TOTAL
+  XX =    67.4750  XY =   -12.7061  XZ =     3.0707
+  YX =     0.3993  YY =    79.6675  YZ =    -0.4457
+  ZX =     3.0716  ZY =   -12.7007  ZZ =    63.2142
+  ISOTROPY =      70.1189  ANISOTROPY =      21.8437
+    11H  H          3.858821       7.717642       0.000000
+ SIGMA TOTAL
+  XX =    68.6231  XY =    -4.9186  XZ =     3.0707
+  YX =     0.3993  YY =    79.6795  YZ =    -0.4457
+  ZX =     3.0716  ZY =    -4.5233  ZZ =    68.5817
+  ISOTROPY =      72.2948  ANISOTROPY =      12.9088
+    12H  H          0.000000       0.000000       3.858821
+ SIGMA TOTAL
+  XX =    60.5461  XY =    -9.6311  XZ =     3.0707
+  YX =     0.3993  YY =    79.6663  YZ =    -0.4457
+  ZX =     3.0716  ZY =    -6.4222  ZZ =    60.5128
+  ISOTROPY =      66.9084  ANISOTROPY =      21.8953
+    13H  H          3.858821       3.858821       3.858821
+ SIGMA TOTAL
+  XX =    63.2361  XY =   -12.3213  XZ =     3.0707
+  YX =     0.3993  YY =    79.6670  YZ =    -0.4457
+  ZX =     3.0716  ZY =   -12.3159  ZZ =    67.4439
+  ISOTROPY =      70.1157  ANISOTROPY =      21.5706
+    14H  H          0.000000      11.576462       0.000000
+ SIGMA TOTAL
+  XX =    61.6874  XY =     1.3700  XZ =     3.0707
+  YX =     0.3993  YY =    79.6718  YZ =    -0.4457
+  ZX =     3.0716  ZY =     1.3700  ZZ =    65.8842
+  ISOTROPY =      69.0811  ANISOTROPY =      15.9932
+    15H  H          0.000000       7.717642       3.858821
+ SIGMA TOTAL
+  XX =    68.6260  XY =    -4.5343  XZ =     3.0707
+  YX =     0.3993  YY =    79.6731  YZ =    -0.4457
+  ZX =     3.0716  ZY =    -4.9083  ZZ =    68.5827
+  ISOTROPY =      72.2939  ANISOTROPY =      12.9155
+    16H  H          3.858821      11.576462       3.858821
+ SIGMA TOTAL
+  XX =    65.9349  XY =    -1.8441  XZ =     3.0707
+  YX =     0.3993  YY =    79.6753  YZ =    -0.4457
+  ZX =     3.0716  ZY =    -1.8446  ZZ =    61.6472
+  ISOTROPY =      69.0858  ANISOTROPY =      16.0868

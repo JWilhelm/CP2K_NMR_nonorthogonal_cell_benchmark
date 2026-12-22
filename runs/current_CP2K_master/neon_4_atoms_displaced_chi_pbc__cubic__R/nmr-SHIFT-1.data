@@ -1,0 +1,25 @@
+ Shielding atom at atomic positions. # tensors printed      4                    
+     1Ne  Ne         0.093531      -0.001618       0.115637
+ SIGMA TOTAL
+  XX =   151.8164  XY =    -6.4281  XZ =    -0.7577
+  YX =    -4.0278  YY =   148.0762  YZ =    -7.7252
+  ZX =    -1.7514  ZY =     0.8458  ZZ =   145.8919
+  ISOTROPY =     148.5948  ANISOTROPY =      10.5149
+     2Ne  Ne         4.321723       4.127361      -0.065187
+ SIGMA TOTAL
+  XX =   150.6232  XY =     2.4944  XZ =     1.2151
+  YX =    -5.4124  YY =   144.2101  YZ =    -8.5967
+  ZX =     5.4115  ZY =     0.6663  ZZ =   144.2666
+  ISOTROPY =     146.3667  ANISOTROPY =      10.0869
+     3Ne  Ne         4.115505      -0.159920       4.315955
+ SIGMA TOTAL
+  XX =   145.6649  XY =     1.6300  XZ =     0.7291
+  YX =     1.2984  YY =   140.9922  YZ =     1.2281
+  ZX =    -0.8822  ZY =    -2.9701  ZZ =   149.7905
+  ISOTROPY =     145.4825  ANISOTROPY =       6.6081
+     4Ne  Ne         0.110848       4.271116       4.045839
+ SIGMA TOTAL
+  XX =   146.4065  XY =     4.2968  XZ =     3.9025
+  YX =     1.7033  YY =   141.4549  YZ =     0.2637
+  ZX =    -1.2008  ZY =    -2.6131  ZZ =   152.8425
+  ISOTROPY =     146.9013  ANISOTROPY =       9.3656

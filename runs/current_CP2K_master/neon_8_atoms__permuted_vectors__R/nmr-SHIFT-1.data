@@ -1,0 +1,49 @@
+ Shielding atom at atomic positions. # tensors printed      8                    
+     1Ne  Ne         0.000000       0.000000       0.000000
+ SIGMA TOTAL
+  XX =   109.3559  XY =     1.6812  XZ =    -4.6170
+  YX =    -0.1343  YY =    55.7255  YZ =    -0.1054
+  ZX =    -4.6433  ZY =    -2.2864  ZZ =   109.4900
+  ISOTROPY =      91.5238  ANISOTROPY =      33.8447
+     2Ne  Ne         4.185743       4.185743       0.000000
+ SIGMA TOTAL
+  XX =   109.5544  XY =     1.5345  XZ =    -3.9260
+  YX =     0.0150  YY =    55.7321  YZ =     0.0087
+  ZX =    -4.5911  ZY =     0.2754  ZZ =   110.0195
+  ISOTROPY =      91.7687  ANISOTROPY =      33.4295
+     3Ne  Ne         4.185743       0.000000       4.185743
+ SIGMA TOTAL
+  XX =   109.3086  XY =     2.1335  XZ =     4.7903
+  YX =     0.0098  YY =    55.6160  YZ =    -0.0995
+  ZX =     4.1754  ZY =    -1.2583  ZZ =   109.5351
+  ISOTROPY =      91.4865  ANISOTROPY =      33.6311
+     4Ne  Ne         0.000000       8.371487       0.000000
+ SIGMA TOTAL
+  XX =   115.7443  XY =     3.4555  XZ =    -4.2266
+  YX =    -0.6426  YY =    60.4573  YZ =    -0.6340
+  ZX =    -4.2665  ZY =     4.1289  ZZ =   115.8730
+  ISOTROPY =      97.3582  ANISOTROPY =      34.0480
+     5Ne  Ne         4.185743      12.557230       0.000000
+ SIGMA TOTAL
+  XX =   116.1117  XY =    -0.5538  XZ =    -4.4976
+  YX =     0.7644  YY =    60.3007  YZ =     0.7427
+  ZX =    -4.4627  ZY =    -3.2322  ZZ =   115.4948
+  ISOTROPY =      97.3024  ANISOTROPY =      34.5089
+     6Ne  Ne         0.000000       4.185743       4.185743
+ SIGMA TOTAL
+  XX =   109.2944  XY =     1.5448  XZ =    -4.4777
+  YX =    -0.0056  YY =    55.6494  YZ =     0.0114
+  ZX =    -4.1208  ZY =     0.2751  ZZ =   109.7292
+  ISOTROPY =      91.5577  ANISOTROPY =      33.3931
+     7Ne  Ne         4.185743       8.371487       4.185743
+ SIGMA TOTAL
+  XX =   115.6686  XY =    -1.1933  XZ =     4.3879
+  YX =     0.7576  YY =    60.3868  YZ =    -0.6198
+  ZX =     3.7852  ZY =     3.1562  ZZ =   115.8946
+  ISOTROPY =      97.3167  ANISOTROPY =      33.8440
+     8Ne  Ne         0.000000      12.557230       4.185743
+ SIGMA TOTAL
+  XX =   115.3310  XY =     3.6190  XZ =     4.2973
+  YX =    -0.7597  YY =    60.5524  YZ =     0.7260
+  ZX =     3.8250  ZY =    -3.2702  ZZ =   115.6971
+  ISOTROPY =      97.1935  ANISOTROPY =      33.5789

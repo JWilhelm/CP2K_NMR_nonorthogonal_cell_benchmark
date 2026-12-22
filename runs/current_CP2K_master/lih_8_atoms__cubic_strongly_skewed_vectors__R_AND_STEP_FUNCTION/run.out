@@ -1,0 +1,1001 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 17:08:30.119
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login3
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3027422
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   45d27ec517
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-22 13:21:41
+ CP2K| Program compiled on                                                login3
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                        BASIS_MOLOPT
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                        nmr
+ GLOBAL| Run type                                                             LR
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526935252     526935252     526935252     526935252
+ MEMORY| MemFree             251623940     251623940     251623940     251623940
+ MEMORY| Buffers                   176           176           176           176
+ MEMORY| Cached              124480616     124480616     124480616     124480616
+ MEMORY| Slab                 33355048      33355048      33355048      33355048
+ MEMORY| SReclaimable         28742236      28742236      28742236      28742236
+ MEMORY| MemLikelyFree       394491924     394491924     394491924     394491924
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   2
+                             - Atoms:                                          8
+                             - Shell sets:                                     8
+                             - Shells:                                        28
+                             - Primitive Cartesian functions:                 40
+                             - Cartesian basis functions:                     44
+                             - Spherical basis functions:                     44
+
+  Maximum angular momentum of- Orbital basis functions:                        1
+                             - Local part of the GTH pseudopotential:          6
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                              60
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-07
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        --------------------------------------------------------
+                        Mixing method:                           DIRECT_P_MIXING
+                        --------------------------------------------------------
+                        No outer SCF
+
+ Extrapolation method: initial_guess
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 44
+ Number of independent orbital functions:                                     44
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    1.9    10.63539341       -28.1143767594 -2.81E+01
+     2 P_Mix/Diag. 0.40E+00    4.0     2.30113835       -29.8803093183 -1.77E+00
+     3 P_Mix/Diag. 0.40E+00    4.0     1.55527781       -30.7933365041 -9.13E-01
+     4 P_Mix/Diag. 0.40E+00    3.9     1.49936652       -31.2978549338 -5.05E-01
+     5 P_Mix/Diag. 0.40E+00    3.9     1.34771081       -31.5881763173 -2.90E-01
+     6 P_Mix/Diag. 0.40E+00    3.7     1.08887178       -31.7588742467 -1.71E-01
+     7 P_Mix/Diag. 0.40E+00    3.8     0.81360269       -31.8603128378 -1.01E-01
+     8 P_Mix/Diag. 0.40E+00    3.9     0.57615634       -31.9209019720 -6.06E-02
+     9 P_Mix/Diag. 0.40E+00    3.9     0.39301969       -31.9571791664 -3.63E-02
+    10 P_Mix/Diag. 0.40E+00    3.9     0.26097890       -31.9789243938 -2.17E-02
+    11 P_Mix/Diag. 0.40E+00    4.3     0.16987756       -31.9919657638 -1.30E-02
+    12 P_Mix/Diag. 0.40E+00    4.0     0.10890918       -31.9997890349 -7.82E-03
+    13 P_Mix/Diag. 0.40E+00    4.2     0.06899784       -32.0044825908 -4.69E-03
+    14 DIIS/Diag.  0.83E-04    4.0     0.04528836       -32.0072986219 -2.82E-03
+    15 DIIS/Diag.  0.12E-05    4.2     0.00004291       -32.0115225953 -4.22E-03
+    16 DIIS/Diag.  0.13E-05    4.0     0.00003823       -32.0115225953 -2.81E-12
+    17 DIIS/Diag.  0.98E-06    3.9     0.00001559       -32.0115225953 -6.39E-13
+    18 DIIS/Diag.  0.38E-08    3.9     0.00000003       -32.0115225953 -5.47E-13
+
+  *** SCF run converged in    18 steps ***
+
+
+  Electronic density on regular grids:        -16.0000000002       -0.0000000002
+  Core density on regular grids:               16.0000000000       -0.0000000000
+  Total charge density on r-space grids:       -0.0000000002
+  Total charge density g-space grids:          -0.0000000002
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:                -31.03042709512659
+  Core Hamiltonian energy:                                      4.27755963169994
+  Hartree energy:                                               3.92399525324960
+  Exchange-correlation energy:                                 -9.18265038513101
+
+  Total energy:                                               -32.01152259530807
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -32.011522595308065
+
+  Localization of ground state orbitals before starting linear response calculation
+
+ LOCALIZE| The spread relative to a set of orbitals is computed
+ LOCALIZE| Orbitals to be localized: All orbitals
+ LOCALIZE| If fractional occupation, fully occupied MOs are those 
+           within occupation tolerance of       0.00000001
+ LOCALIZE| Spread defined by the Berry phase operator 
+ LOCALIZE| Optimal unitary transformation generated by Jacobi algorithm
+    Spread Functional     sum_in -w_i ln(|z_in|^2)    sum_in w_i(1-|z_in|^2)
+                          sum_in w_i(1-|z_in|^2)/n
+    Initial Spread (Berry) :               622.7587663099       18.5925291800
+                                             2.3240661475
+    Localization by iterative distributed Jacobi rotation
+                      Iteration            Functional         Tolerance   Time 
+    Localization  for spin   1 converged in      5 iterations
+    Spread Functional     sum_in -w_i ln(|z_in|^2)    sum_in w_i(1-|z_in|^2)
+                          sum_in w_i(1-|z_in|^2)/n
+    Total Spread (Berry) :               -1301.0289653947       -4.7938392415
+                                            -0.5992299052
+
+ WANNIER CENTERS for spin  1
+
+                 --------------- Centers ---------------    --- Spreads ---
+    state      1     -3.859188   -0.000724   -0.000288      -171.342588
+    state      2     -7.714180   -3.858626   -0.000114      -171.313807
+    state      3     -7.717528   -3.858980   -3.858675      -171.185282
+    state      4    -11.572139   -7.717152   -3.858753      -171.222569
+    state      5      3.858127    3.857753   -0.000446      -151.491574
+    state      6      0.001199    0.000992    0.000367      -151.468588
+    state      7      3.858534    3.857986   -0.000284      -156.533949
+    state      8      0.000242    0.000540   -0.000180      -156.470609
+
+ ===============================================================================
+                        START LINRES CALCULATION
+ ===============================================================================
+
+ LINRES| Properties to be calculated:
+                                                             NMR Chemical Shift
+ LINRES|                                                         LOCALIZED PSI0
+ LINRES| Optimization algorithm                             Conjugate Gradients
+ LINRES| Preconditioner                                                FULL_ALL
+ LINRES| EPS                                                            1.0E-08
+ LINRES| MAX_ITER                                                           100
+
+  Total energy ground state:                                 -32.01152259530789
+
+                   *** Start current Calculation ***
+
+         Inizialization of the current environment
+
+ To get CURRENT parameters within PBC you need localized zero order orbitals 
+ CURRENT| Gauge used                                        R_AND_STEP_FUNCTION
+ CURRENT| Use old gauge code                                                  T
+ CURRENT| Compute chi for PBC calculation                                     F
+ CURRENT| Orbital center used                                           WANNIER
+ CURRENT| Compute     8 selected response functions out of     8 for spin  1
+ CURRENT| There is a total of      8 (clustered) center(s) for spin  1
+ CURRENT| Calculation of the p and (r-d)xp operators applied to psi0
+
+ CURRENT| current_operators: CheckSum L_x = 0.1298694847227552E+04
+ CURRENT| current_operators: CheckSum L_y = 0.1298493725328555E+04
+ CURRENT| current_operators: CheckSum L_z = 0.1298383667745949E+04
+ CURRENT| current_operators: CheckSum P_x = 0.7010062461683635E+01
+ CURRENT| current_operators: CheckSum P_y = 0.7010062461683635E+01
+ CURRENT| current_operators: CheckSum P_z = 0.7010062461683630E+01
+         *** Self consistent optimization of the response wavefunctions ***
+
+         Response to the perturbation operator P_x
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.2371738588        0.01
+        2        PCG       F         0.14E+01      0.0461296472        0.01
+        3        PCG       F         0.18E+01      0.0062261530        0.01
+        4        PCG       F         0.90E+00      0.0003554395        0.01
+        5        PCG       F         0.12E+01      0.0000083033        0.01
+        6        PCG       F         0.93E+00      0.0000001246        0.01
+        7        PCG       F         0.94E+00      0.0000000018        0.01
+  The linear solver converged in    7 iterations.                           0.01
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_p.lr>
+         Response to the perturbation operator P_y
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.2262538971        0.00
+        2        PCG       F         0.13E+01      0.0478285535        0.00
+        3        PCG       F         0.23E+01      0.0116580493        0.00
+        4        PCG       F         0.86E+00      0.0001337893        0.00
+        5        PCG       F         0.99E+00      0.0000021520        0.00
+        6        PCG       F         0.99E+00      0.0000000554        0.01
+        7        PCG       F         0.97E+00      0.0000000006        0.01
+  The linear solver converged in    7 iterations.                           0.01
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_p.lr>
+         Response to the perturbation operator P_z
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.2371776595        0.00
+        2        PCG       F         0.14E+01      0.0460503226        0.00
+        3        PCG       F         0.18E+01      0.0062007668        0.00
+        4        PCG       F         0.90E+00      0.0003537008        0.00
+        5        PCG       F         0.12E+01      0.0000082620        0.00
+        6        PCG       F         0.93E+00      0.0000001239        0.01
+        7        PCG       F         0.94E+00      0.0000000018        0.01
+  The linear solver converged in    7 iterations.                           0.01
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_p.lr>
+         Response to the perturbation operator L_x
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      6.5821170302        0.00
+        2        PCG       F         0.97E+00      0.5040912729        0.00
+        3        PCG       F         0.14E+01      0.1669981126        0.00
+        4        PCG       F         0.15E+01      0.0053705580        0.00
+        5        PCG       F         0.11E+01      0.0001908025        0.00
+        6        PCG       F         0.99E+00      0.0000097237        0.01
+        7        PCG       F         0.99E+00      0.0000004324        0.01
+        8        PCG       F         0.16E+01      0.0000001791        0.01
+        9        PCG       F         0.16E+01      0.0000000260        0.01
+       10        PCG       F         0.12E+01      0.0000000003        0.01
+  The linear solver converged in   10 iterations.                           0.01
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_rxp.lr>
+         Response to the perturbation operator L_y
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      5.6662249382        0.00
+        2        PCG       F         0.11E+01      0.4303767700        0.00
+        3        PCG       F         0.19E+01      0.1545342406        0.00
+        4        PCG       F         0.97E+00      0.0041786526        0.00
+        5        PCG       F         0.11E+01      0.0002396566        0.00
+        6        PCG       F         0.19E+01      0.0000819822        0.01
+        7        PCG       F         0.15E+01      0.0000153216        0.01
+        8        PCG       F         0.11E+01      0.0000002883        0.01
+        9        PCG       F         0.89E+00      0.0000000122        0.01
+       10        PCG       F         0.10E+01      0.0000000002        0.01
+  The linear solver converged in   10 iterations.                           0.01
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_rxp.lr>
+         Response to the perturbation operator L_z
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      6.5820522826        0.00
+        2        PCG       F         0.10E+01      0.4895955138        0.00
+        3        PCG       F         0.14E+01      0.1559551660        0.00
+        4        PCG       F         0.13E+01      0.0134124940        0.00
+        5        PCG       F         0.13E+01      0.0004378554        0.00
+        6        PCG       F         0.97E+00      0.0000174304        0.01
+        7        PCG       F         0.10E+01      0.0000024829        0.01
+        8        PCG       F         0.23E+01      0.0000008381        0.01
+        9        PCG       F         0.11E+01      0.0000000329        0.01
+       10        PCG       F         0.10E+01      0.0000000004        0.01
+  The linear solver converged in   10 iterations.                           0.01
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_rxp.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    1 in dir. x
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      2.2317437726        0.00
+        2        PCG       F         0.13E+01      0.4017250732        0.00
+        3        PCG       F         0.19E+01      0.0455975120        0.00
+        4        PCG       F         0.85E+00      0.0017168827        0.00
+        5        PCG       F         0.11E+01      0.0000586438        0.00
+        6        PCG       F         0.10E+01      0.0000017434        0.01
+        7        PCG       F         0.93E+00      0.0000000121        0.01
+        8        PCG       F         0.11E+01      0.0000000002        0.01
+  The linear solver converged in    8 iterations.                           0.01
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-1.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    2 in dir. x
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      1.9214616063        0.00
+        2        PCG       F         0.10E+01      0.0079961818        0.00
+        3        PCG       F         0.11E+01      0.0009841818        0.00
+        4        PCG       F         0.13E+01      0.0002130531        0.00
+        5        PCG       F         0.15E+01      0.0000265723        0.00
+        6        PCG       F         0.11E+01      0.0000011702        0.01
+        7        PCG       F         0.98E+00      0.0000000213        0.01
+        8        PCG       F         0.11E+01      0.0000000003        0.01
+  The linear solver converged in    8 iterations.                           0.01
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-1.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    3 in dir. x
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      2.0252699716        0.00
+        2        PCG       F         0.10E+01      0.0040549054        0.00
+        3        PCG       F         0.10E+01      0.0000020249        0.00
+        4        PCG       F         0.10E+01      0.0000000052        0.00
+  The linear solver converged in    4 iterations.                           0.00
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-1.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    4 in dir. x
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      5.5529286596        0.00
+        2        PCG       F         0.12E+01      0.6939174240        0.00
+        3        PCG       F         0.21E+01      0.1001753836        0.00
+        4        PCG       F         0.92E+00      0.0063858203        0.00
+        5        PCG       F         0.11E+01      0.0002018311        0.00
+        6        PCG       F         0.10E+01      0.0000028232        0.01
+        7        PCG       F         0.88E+00      0.0000000318        0.01
+        8        PCG       F         0.11E+01      0.0000000009        0.01
+  The linear solver converged in    8 iterations.                           0.01
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-1.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    5 in dir. x
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0000000210        0.00
+        2        PCG       F         0.14E+01      0.0000000048        0.00
+  The linear solver converged in    2 iterations.                           0.00
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-1.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    6 in dir. x
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      1.0936456974        0.00
+        2        PCG       F         0.10E+01      0.0079121166        0.00
+        3        PCG       F         0.78E+00      0.0000966821        0.00
+        4        PCG       F         0.93E+00      0.0000045643        0.00
+        5        PCG       F         0.11E+01      0.0000001502        0.00
+        6        PCG       F         0.10E+01      0.0000000034        0.01
+  The linear solver converged in    6 iterations.                           0.01
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-1.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    7 in dir. x
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      3.3688307173        0.00
+        2        PCG       F         0.91E+00      0.1185780036        0.00
+        3        PCG       F         0.86E+00      0.0010731534        0.00
+        4        PCG       F         0.12E+01      0.0001201713        0.00
+        5        PCG       F         0.21E+01      0.0000482807        0.00
+        6        PCG       F         0.13E+01      0.0000020749        0.01
+        7        PCG       F         0.99E+00      0.0000000196        0.01
+        8        PCG       F         0.10E+01      0.0000000007        0.01
+  The linear solver converged in    8 iterations.                           0.01
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-1.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    8 in dir. x
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      3.5306474806        0.00
+        2        PCG       F         0.14E+01      0.7591752826        0.00
+        3        PCG       F         0.16E+01      0.1506052750        0.00
+        4        PCG       F         0.95E+00      0.0053633131        0.00
+        5        PCG       F         0.12E+01      0.0002466254        0.00
+        6        PCG       F         0.90E+00      0.0000028979        0.01
+        7        PCG       F         0.10E+01      0.0000000257        0.01
+        8        PCG       F         0.11E+01      0.0000000006        0.01
+  The linear solver converged in    8 iterations.                           0.01
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-1.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    1 in dir. y
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00     10.4653344013        0.00
+        2        PCG       F         0.12E+01      1.8447639195        0.00
+        3        PCG       F         0.16E+01      0.5102396935        0.00
+        4        PCG       F         0.11E+01      0.0133520546        0.00
+        5        PCG       F         0.11E+01      0.0005580264        0.00
+        6        PCG       F         0.94E+00      0.0000202576        0.01
+        7        PCG       F         0.10E+01      0.0000016166        0.01
+        8        PCG       F         0.17E+01      0.0000006908        0.01
+        9        PCG       F         0.16E+01      0.0000000722        0.01
+       10        PCG       F         0.11E+01      0.0000000012        0.01
+  The linear solver converged in   10 iterations.                           0.01
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-2.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    2 in dir. y
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      3.5306301160        0.00
+        2        PCG       F         0.13E+01      0.9034658804        0.00
+        3        PCG       F         0.16E+01      0.1892735329        0.00
+        4        PCG       F         0.96E+00      0.0012090533        0.00
+        5        PCG       F         0.10E+01      0.0000344718        0.00
+        6        PCG       F         0.10E+01      0.0000012712        0.01
+        7        PCG       F         0.10E+01      0.0000000155        0.01
+        8        PCG       F         0.11E+01      0.0000000002        0.01
+  The linear solver converged in    8 iterations.                           0.01
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-2.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    3 in dir. y
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      3.5311256084        0.00
+        2        PCG       F         0.13E+01      0.8233769699        0.00
+        3        PCG       F         0.16E+01      0.1868491162        0.00
+        4        PCG       F         0.98E+00      0.0029617195        0.00
+        5        PCG       F         0.11E+01      0.0001353799        0.00
+        6        PCG       F         0.96E+00      0.0000025120        0.01
+        7        PCG       F         0.11E+01      0.0000000469        0.01
+        8        PCG       F         0.11E+01      0.0000000006        0.01
+  The linear solver converged in    8 iterations.                           0.01
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-2.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    4 in dir. y
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      1.6546879578        0.00
+        2        PCG       F         0.10E+01      0.0043653681        0.00
+        3        PCG       F         0.15E+01      0.0009842572        0.00
+        4        PCG       F         0.19E+01      0.0000074077        0.00
+        5        PCG       F         0.10E+01      0.0000000039        0.00
+  The linear solver converged in    5 iterations.                           0.00
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-2.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    5 in dir. y
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      1.6547172981        0.00
+        2        PCG       F         0.10E+01      0.0043643437        0.00
+        3        PCG       F         0.15E+01      0.0009838024        0.00
+        4        PCG       F         0.19E+01      0.0000074128        0.00
+        5        PCG       F         0.10E+01      0.0000000047        0.00
+  The linear solver converged in    5 iterations.                           0.00
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-2.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    6 in dir. y
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      3.5249868833        0.00
+        2        PCG       F         0.14E+01      0.7409694824        0.00
+        3        PCG       F         0.18E+01      0.0895530830        0.00
+        4        PCG       F         0.91E+00      0.0057046406        0.00
+        5        PCG       F         0.11E+01      0.0001305664        0.00
+        6        PCG       F         0.96E+00      0.0000019939        0.01
+        7        PCG       F         0.92E+00      0.0000000290        0.01
+        8        PCG       F         0.11E+01      0.0000000009        0.01
+  The linear solver converged in    8 iterations.                           0.01
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-2.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    7 in dir. y
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0000000315        0.00
+        2        PCG       F         0.14E+01      0.0000000063        0.00
+  The linear solver converged in    2 iterations.                           0.00
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-2.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    8 in dir. y
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0000000079        0.00
+  The linear solver converged in    1 iterations.                           0.00
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-2.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    1 in dir. z
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      6.2620548464        0.00
+        2        PCG       F         0.12E+01      1.0063447093        0.00
+        3        PCG       F         0.17E+01      0.3298062287        0.00
+        4        PCG       F         0.10E+01      0.0074704928        0.00
+        5        PCG       F         0.14E+01      0.0018935462        0.00
+        6        PCG       F         0.18E+01      0.0004739846        0.01
+        7        PCG       F         0.12E+01      0.0000384946        0.01
+        8        PCG       F         0.10E+01      0.0000010709        0.01
+        9        PCG       F         0.91E+00      0.0000000173        0.01
+       10        PCG       F         0.97E+00      0.0000000003        0.01
+  The linear solver converged in   10 iterations.                           0.01
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-3.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    2 in dir. z
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0000000506        0.00
+        2        PCG       F         0.14E+01      0.0000000109        0.00
+        3        PCG       F         0.21E+01      0.0000000022        0.00
+  The linear solver converged in    3 iterations.                           0.00
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-3.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    3 in dir. z
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      4.4564237848        0.00
+        2        PCG       F         0.12E+01      0.7082852376        0.00
+        3        PCG       F         0.25E+01      0.2165472784        0.00
+        4        PCG       F         0.89E+00      0.0035699627        0.00
+        5        PCG       F         0.95E+00      0.0000665082        0.00
+        6        PCG       F         0.96E+00      0.0000023576        0.01
+        7        PCG       F         0.98E+00      0.0000000553        0.01
+        8        PCG       F         0.91E+00      0.0000000028        0.01
+  The linear solver converged in    8 iterations.                           0.01
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-3.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    4 in dir. z
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0000025778        0.00
+        2        PCG       F         0.13E+01      0.0000005450        0.00
+        3        PCG       F         0.23E+01      0.0000001430        0.00
+        4        PCG       F         0.87E+00      0.0000000018        0.00
+  The linear solver converged in    4 iterations.                           0.00
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-3.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    5 in dir. z
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      3.5298219599        0.00
+        2        PCG       F         0.14E+01      0.7602254970        0.00
+        3        PCG       F         0.16E+01      0.1511442716        0.00
+        4        PCG       F         0.95E+00      0.0053880718        0.00
+        5        PCG       F         0.12E+01      0.0002478310        0.00
+        6        PCG       F         0.90E+00      0.0000029117        0.01
+        7        PCG       F         0.10E+01      0.0000000253        0.01
+        8        PCG       F         0.11E+01      0.0000000004        0.01
+  The linear solver converged in    8 iterations.                           0.01
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-3.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    6 in dir. z
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      0.0000002606        0.00
+        2        PCG       F         0.14E+01      0.0000000567        0.00
+        3        PCG       F         0.22E+01      0.0000000122        0.00
+        4        PCG       F         0.89E+00      0.0000000005        0.00
+  The linear solver converged in    4 iterations.                           0.00
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-3.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    7 in dir. z
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      3.3673573943        0.00
+        2        PCG       F         0.92E+00      0.1012776506        0.00
+        3        PCG       F         0.85E+00      0.0026663679        0.00
+        4        PCG       F         0.18E+01      0.0010527872        0.00
+        5        PCG       F         0.18E+01      0.0000408862        0.00
+        6        PCG       F         0.97E+00      0.0000009505        0.01
+        7        PCG       F         0.99E+00      0.0000000179        0.01
+        8        PCG       F         0.11E+01      0.0000000006        0.01
+  The linear solver converged in    8 iterations.                           0.01
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-3.lr>
+         Response to the perturbation operator (dk-dl)xp for -state-    8 in dir. z
+
+  Iteration    Method   Restart      Stepsize      Convergence         Time
+  ------------------------------------------------------------------------------
+        1        PCG       F         0.00E+00      9.2159472954        0.00
+        2        PCG       F         0.10E+01      0.7968008369        0.00
+        3        PCG       F         0.17E+01      0.4309074689        0.00
+        4        PCG       F         0.15E+01      0.0113108596        0.00
+        5        PCG       F         0.10E+01      0.0001891766        0.00
+        6        PCG       F         0.11E+01      0.0000143715        0.01
+        7        PCG       F         0.14E+01      0.0000026083        0.01
+        8        PCG       F         0.16E+01      0.0000004036        0.01
+        9        PCG       F         0.11E+01      0.0000000212        0.01
+       10        PCG       F         0.90E+00      0.0000000005        0.01
+  The linear solver converged in   10 iterations.                           0.01
+         Store the psi1 vector for the calculation of the response current density 
+
+ LINRES| Writing response functions to the restart file <nmr-RESTART-nmr_dxp-3.lr>
+
+                   *** Start NMR Chemical Shift Calculation ***
+
+         Inizialization of the NMR environment
+
+ NMR| Shift gapw radius (a.u.)                                     1.133836E+02
+ NMR| Shift factor (ppm)                                           1.158448E-01
+ NMR| Chi factor (SI)                                              1.972757E+01
+ NMR| Conversion Chi (ppm/cgs)                                     6.022045E-02
+ NMR| Conversion Chi to Shift                                      1.229876E-02
+ NMR| Shielding tensor computed for                                     8 atoms
+ Integrated j_xx(r): G-space= -0.8818207477152616E+00 R-space= -0.8818207477152615E+00
+ Integrated j_yx(r): G-space= -0.9115678687459733E+02 R-space= -0.9115678687459732E+02
+ Integrated j_zx(r): G-space= -0.1210192549609524E+03 R-space= -0.1210192549609524E+03
+ CheckSum R-integrated j=  0.1515123673910346E+03
+ Integrated j_xy(r): G-space=  0.1230215675832595E+03 R-space=  0.1230215675832595E+03
+ Integrated j_yy(r): G-space= -0.1511153900536549E+01 R-space= -0.1511153900536548E+01
+ Integrated j_zy(r): G-space=  0.1270609683798599E+03 R-space=  0.1270609683798599E+03
+ CheckSum R-integrated j=  0.1768645791626502E+03
+ Integrated j_xz(r): G-space=  0.1333346031348542E+03 R-space=  0.1333346031348542E+03
+ Integrated j_yz(r): G-space= -0.1602384360542909E+03 R-space= -0.1602384360542908E+03
+ Integrated j_zz(r): G-space=  0.2812033718753289E+01 R-space=  0.2812033718753290E+01
+ CheckSum R-integrated j=  0.2084763303492498E+03
+ CheckSum Chi =  0.990419E+04
+ CheckSum Shifts =  0.571265E+03
+
+ ===============================================================================
+                        ENDED LINRES CALCULATION
+ ===============================================================================
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops     5 x     1 x     5                57600       0.0%    100.0%      0.0%     
+ flops     6 x     1 x     5                69120       0.0%    100.0%      0.0%     
+ flops     5 x     1 x     6                69120       0.0%    100.0%      0.0%     
+ flops     6 x     1 x     6                82944       0.0%    100.0%      0.0%     
+ flops     5 x     5 x     8               152800       0.0%    100.0%      0.0%     
+ flops     6 x     5 x     8               165120       0.0%    100.0%      0.0%     
+ flops     5 x     6 x     8               165120       0.0%    100.0%      0.0%     
+ flops     6 x     6 x     8               220032       0.0%    100.0%      0.0%     
+ flops    22 x     8 x    22               743424       0.0%    100.0%      0.0%     
+ flops    22 x     1 x    22              2601984       0.0%    100.0%      0.0%     
+ flops     5 x     8 x     5              3443200       0.0%    100.0%      0.0%     
+ flops     6 x     8 x     5              4131840       0.0%    100.0%      0.0%     
+ flops     5 x     8 x     6              4131840       0.0%    100.0%      0.0%     
+ flops     6 x     8 x     6              4958208       0.0%    100.0%      0.0%     
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                        20.992352E+06       0.0%    100.0%      0.0%
+ flops max/rank                     10.496176E+06       0.0%    100.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                              43276       0.0%    100.0%      0.0%
+ number of processed stacks                 12792       0.0%    100.0%      0.0%
+ average stack size                                     0.0       3.4       0.0
+ marketing flops                    21.249536E+06
+ -------------------------------------------------------------------------------
+ # multiplications                           1337
+ max memory usage/rank               1.460875E+09
+ # max total images/rank                        2
+ # max 3D layers                                1
+ # MPI messages exchanged                    2674
+ MPI messages size (bytes):
+  total size                         1.931776E+06
+  min size                           0.000000E+00
+  max size                           2.816000E+03
+  average size                     722.429321E+00
+ MPI breakdown and total messages size (bytes):
+             size <=      128                  31                        0
+       128 < size <=     8192                2643                  1931776
+      8192 < size <=    32768                   0                        0
+     32768 < size <=   131072                   0                        0
+    131072 < size <=  4194304                   0                        0
+   4194304 < size <= 16777216                   0                        0
+  16777216 < size                               0                        0
+ -------------------------------------------------------------------------------
+
+ *** WARNING in dbcsr_mm.F:301 :: Using a non-square number of MPI ranks ***
+ *** might lead to poor performance. Used ranks: 2 Suggested: 1 4        ***
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast               15                     12.
+ MP_Allreduce         5512                      8.
+ MP_Alltoall         22694                    347.
+ MP_ISend             9242                    453.
+ MP_IRecv             9304                    445.
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                GRID STATISTICS                              -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ LP    KERNEL             BACKEND                              COUNT     PERCENT
+ 2     collocate general  CPU                                 944320      48.45%
+ 2     integrate general  CPU                                 897104      46.03%
+ 5     collocate general  CPU                                  71820       3.68%
+ 4     collocate general  CPU                                  35910       1.84%
+ 0     collocate general  CPU                                      8       0.00%
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                            764     0.000     0.000     0.139     0.140
+ 2d_local                           374     0.000     0.000     0.088     0.089
+ 2d_l_bw_o_72_60_20                 124     0.049     0.050     0.049     0.050
+ 1d_local                           374     0.000     0.000     0.046     0.046
+ 2d_l_fw_o_72_60_20                 106     0.035     0.035     0.035     0.035
+ 1d_l_fw_o_40_2160                  106     0.026     0.026     0.026     0.026
+ 1d_l_bw_o_40_2160                  124     0.018     0.019     0.018     0.019
+ register_2d_local                    8     0.000     0.000     0.004     0.004
+ 2d_l_bw_o_40_32_12                  19     0.002     0.002     0.002     0.002
+ register_2d_l_bw_o_24_20_8           1     0.001     0.001     0.001     0.001
+ 2d_l_fw_o_40_32_12                  29     0.001     0.001     0.001     0.001
+ register_2d_l_fw_o_24_20_8           1     0.000     0.001     0.000     0.001
+ 1d_l_fw_o_24_641                    29     0.000     0.001     0.000     0.001
+ 1d_l_bw_o_24_641                    19     0.000     0.001     0.000     0.001
+ register_2d_l_bw_o_40_32_12          1     0.001     0.001     0.001     0.001
+ register_2d_l_fw_o_40_32_12          1     0.000     0.000     0.000     0.000
+ 2d_l_fw_o_24_20_8                   29     0.000     0.000     0.000     0.000
+ register_1d_local                    8     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_72_60_20          1     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_72_60_20          1     0.000     0.000     0.000     0.000
+ 2d_l_bw_o_24_20_8                   19     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_24_641            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_24_641            1     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_15_241                    29     0.000     0.000     0.000     0.000
+ 2d_l_fw_o_15_12_4                   29     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_15_241                    19     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_15_12_4           1     0.000     0.000     0.000     0.000
+ 2d_l_bw_o_15_12_4                   19     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_8_91                      29     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_8_91                      19     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_40_2160           1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_40_2160           1     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_15_12_4           1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_15_241            1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_8_91              1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_8_91              1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_15_241            1     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                 10           3           3
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 652
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                5
+ MP_Bcast              247                  33261.
+ MP_Allreduce         2829                     66.
+ MP_Sync                25
+ MP_Alltoall           422                1580614.
+ MP_SendRecv           165                 161742.
+ MP_ISendRecv           76                 212640.
+ MP_Wait                76
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ V. Weber, M. Iannuzzi, S. Giani, J. Hutter, R. Declerck, M. Waroduier.
+ J. Chem. Phys. 131, 014106 (2009).
+ Magnetic Linear Response Properties Calculations with the Gaussian and 
+ Augmanted-Plane-Wave Method.
+ https://doi.org/10.1063/1.3156803
+
+ J. VandeVondele, J. Hutter.
+ J. Chem. Phys. 127, 114105 (2007).
+ Gaussian basis sets for accurate calculations on molecular systems in gas and 
+ condensed phases.
+ https://doi.org/10.1063/1.2770708
+
+ J. VandeVondele, M. Krack, F. Mohamed, M. Parrinello, T. Chassaing, J. Hutter.
+ Comput. Phys. Commun. 167, 103-128 (2005).
+ QUICKSTEP: Fast and accurate density functional calculations using a mixed 
+ Gaussian and plane waves approach.
+ https://doi.org/10.1016/j.cpc.2004.12.014
+
+ M. Krack.
+ Theor. Chem. Acc. 114, 145-152 (2005).
+ Pseudopotentials for H to Kr optimized for gradient-corrected 
+ exchange-correlation functionals.
+ https://doi.org/10.1007/s00214-005-0655-y
+
+ C. Hartwigsen, S. Goedecker, J. Hutter.
+ Phys. Rev. B 58, 3641-3662 (1998).
+ Relativistic separable dual-space Gaussian pseudopotentials from H to Rn.
+ https://doi.org/10.1103/PhysRevB.58.3641
+
+ G. Lippert, J. Hutter, M. Parrinello.
+ Mol. Phys. 92, 477-487 (1997).
+ A hybrid Gaussian and plane wave density functional scheme.
+ https://doi.org/10.1080/002689797170220
+
+ S. Goedecker, M. Teter, J. Hutter.
+ Phys. Rev. B 54, 1703-1710 (1996).
+ Separable dual-space Gaussian pseudopotentials.
+ https://doi.org/10.1103/PhysRevB.54.1703
+
+ A. D. Becke.
+ Phys. Rev. A 38, 3098-3100 (1988).
+ Density-functional exchange-energy approximation with correct asymptotic 
+ behavior.
+ https://doi.org/10.1103/PhysRevA.38.3098
+
+ C. T. Lee, W. T. Yang, R. G. Parr.
+ Phys. Rev. B 37, 785-789 (1988).
+ Development of the Colle-Salvetti correlation-energy formula into a functional 
+ of the electron density.
+ https://doi.org/10.1103/PhysRevB.37.785
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.004    0.004   94.065   94.066
+ qs_energies                          1  2.0    0.000    0.000   73.776   73.776
+ scf_env_do_scf                       1  3.0    0.000    0.000   71.431   71.431
+ scf_env_do_scf_inner_loop           18  4.0    0.001    0.002   71.431   71.431
+ qs_rho_update_rho_low               20  5.0    0.000    0.000   40.176   40.176
+ calculate_rho_elec                  20  6.0    0.004    0.004   40.176   40.176
+ grid_collocate_task_list            20  7.0   39.721   39.991   39.721   39.991
+ qs_ks_update_qs_env                 19  5.0    0.000    0.000   36.815   37.088
+ rebuild_ks_matrix                   19  6.0    0.000    0.000   36.813   37.086
+ qs_ks_build_kohn_sham_matrix        19  7.0    0.003    0.003   36.813   37.086
+ sum_up_and_integrate                19  8.0    0.000    0.000   36.504   36.776
+ integrate_v_rspace                  19  9.0    0.001    0.001   36.502   36.775
+ grid_integrate_task_list            19 10.0   36.413   36.686   36.413   36.686
+ linres_calculation                   1  2.0    0.000    0.000   20.253   20.253
+ linres_calculation_low               1  3.0    0.001    0.001   20.253   20.253
+ current_build_chi_many_centers       3  4.0    0.002    0.002    8.992    8.992
+ build_local_moments_der_matrix      24  5.0    8.564    8.691    8.564    8.691
+ current_build_current                3  4.0    0.002    0.002    6.851    6.851
+ calculate_jrho_resp                  9  5.0    6.527    6.806    6.842    6.842
+ init_scf_run                         1  3.0    0.000    0.000    2.099    2.099
+ scf_env_initial_rho_setup            1  4.0    0.000    0.000    2.098    2.098
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 1
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-22 17:10:11.423
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login3
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3027422
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...

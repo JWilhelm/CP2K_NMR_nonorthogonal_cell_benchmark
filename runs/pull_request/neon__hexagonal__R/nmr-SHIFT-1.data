@@ -1,0 +1,163 @@
+ Shielding atom at atomic positions. # tensors printed     27                    
+     1Ne  Ne         8.371487       0.000000      -8.371487
+ SIGMA TOTAL
+  XX =   136.3566  XY =     0.8813  XZ =     0.8828
+  YX =     0.8826  YY =   136.3918  YZ =     0.8704
+  ZX =     0.8823  ZY =     0.8702  ZZ =   136.3218
+  ISOTROPY =     136.3567  ANISOTROPY =       2.6353
+     2Ne  Ne        12.557230       4.185743      -8.371487
+ SIGMA TOTAL
+  XX =   136.1072  XY =     0.7803  XZ =     0.7040
+  YX =     0.7803  YY =   136.0504  YZ =     0.8071
+  ZX =     0.7169  ZY =     0.8070  ZZ =   136.0857
+  ISOTROPY =     136.0811  ANISOTROPY =       2.2980
+     3Ne  Ne         8.371487      -4.185743      -4.185743
+ SIGMA TOTAL
+  XX =   136.3214  XY =     0.8574  XZ =     0.8655
+  YX =     0.8679  YY =   136.4033  YZ =     0.8561
+  ZX =     0.8755  ZY =     0.8470  ZZ =   136.3466
+  ISOTROPY =     136.3571  ANISOTROPY =       2.5851
+     4Ne  Ne        12.557230       0.000000      -4.185743
+ SIGMA TOTAL
+  XX =   136.0725  XY =     0.7865  XZ =     0.6945
+  YX =     0.7989  YY =   136.0327  YZ =     0.7851
+  ZX =     0.6996  ZY =     0.7738  ZZ =   136.0870
+  ISOTROPY =     136.0641  ANISOTROPY =       2.2695
+     5Ne  Ne        16.742974       4.185743      -4.185743
+ SIGMA TOTAL
+  XX =   136.0808  XY =     0.7944  XZ =     0.6956
+  YX =     0.8060  YY =   136.0416  YZ =     0.7866
+  ZX =     0.6986  ZY =     0.7748  ZZ =   136.0923
+  ISOTROPY =     136.0716  ANISOTROPY =       2.2783
+     6Ne  Ne         8.371487      -8.371487       0.000000
+ SIGMA TOTAL
+  XX =   136.3444  XY =     0.8383  XZ =     0.8749
+  YX =     0.8495  YY =   136.4063  YZ =     0.8662
+  ZX =     0.8684  ZY =     0.8591  ZZ =   136.3274
+  ISOTROPY =     136.3594  ANISOTROPY =       2.5785
+     7Ne  Ne        12.557230      -4.185743       0.000000
+ SIGMA TOTAL
+  XX =   136.0652  XY =     0.7991  XZ =     0.7153
+  YX =     0.8010  YY =   136.0240  YZ =     0.8197
+  ZX =     0.7095  ZY =     0.8171  ZZ =   136.1032
+  ISOTROPY =     136.0641  ANISOTROPY =       2.3314
+     8Ne  Ne        16.742974       0.000000       0.000000
+ SIGMA TOTAL
+  XX =   136.0660  XY =     0.7997  XZ =     0.7063
+  YX =     0.8006  YY =   136.0226  YZ =     0.8256
+  ZX =     0.7142  ZY =     0.8252  ZZ =   136.1021
+  ISOTROPY =     136.0636  ANISOTROPY =       2.3365
+     9Ne  Ne        16.742974      -4.185743       4.185743
+ SIGMA TOTAL
+  XX =   136.1009  XY =     0.8135  XZ =     0.7076
+  YX =     0.8211  YY =   136.0263  YZ =     0.7978
+  ZX =     0.7076  ZY =     0.7955  ZZ =   136.0648
+  ISOTROPY =     136.0640  ANISOTROPY =       2.3221
+    10Ne  Ne         4.185743       4.185743      -8.371487
+ SIGMA TOTAL
+  XX =   136.3133  XY =     0.8653  XZ =     0.8817
+  YX =     0.8667  YY =   136.3893  YZ =     0.8869
+  ZX =     0.8765  ZY =     0.8838  ZZ =   136.3537
+  ISOTROPY =     136.3521  ANISOTROPY =       2.6311
+    11Ne  Ne         8.371487       8.371487      -8.371487
+ SIGMA TOTAL
+  XX =   136.0760  XY =     0.7922  XZ =     0.7005
+  YX =     0.7996  YY =   136.0361  YZ =     0.7728
+  ZX =     0.6926  ZY =     0.7662  ZZ =   136.1004
+  ISOTROPY =     136.0709  ANISOTROPY =       2.2621
+    12Ne  Ne         4.185743       0.000000      -4.185743
+ SIGMA TOTAL
+  XX =   136.3148  XY =     0.8606  XZ =     0.8777
+  YX =     0.8670  YY =   136.3881  YZ =     0.8866
+  ZX =     0.8767  ZY =     0.8823  ZZ =   136.3531
+  ISOTROPY =     136.3520  ANISOTROPY =       2.6261
+    13Ne  Ne         8.371487       4.185743      -4.185743
+ SIGMA TOTAL
+  XX =   136.1048  XY =     0.8191  XZ =     0.7130
+  YX =     0.8167  YY =   136.0231  YZ =     0.7943
+  ZX =     0.7076  ZY =     0.7992  ZZ =   136.0687
+  ISOTROPY =     136.0656  ANISOTROPY =       2.3255
+    14Ne  Ne        12.557230       8.371487      -4.185743
+ SIGMA TOTAL
+  XX =   136.0708  XY =     0.8054  XZ =     0.7138
+  YX =     0.8030  YY =   136.0242  YZ =     0.8221
+  ZX =     0.7136  ZY =     0.8260  ZZ =   136.1106
+  ISOTROPY =     136.0685  ANISOTROPY =       2.3425
+    15Ne  Ne         4.185743      -4.185743       0.000000
+ SIGMA TOTAL
+  XX =   136.3210  XY =     0.8677  XZ =     0.8844
+  YX =     0.8683  YY =   136.3896  YZ =     0.8803
+  ZX =     0.8848  ZY =     0.8852  ZZ =   136.3609
+  ISOTROPY =     136.3572  ANISOTROPY =       2.6358
+    16Ne  Ne         8.371487       0.000000       0.000000
+ SIGMA TOTAL
+  XX =   136.0849  XY =     0.8039  XZ =     0.7214
+  YX =     0.7982  YY =   136.0338  YZ =     0.8176
+  ZX =     0.7122  ZY =     0.8272  ZZ =   136.1151
+  ISOTROPY =     136.0779  ANISOTROPY =       2.3406
+    17Ne  Ne        12.557230       4.185743       0.000000
+ SIGMA TOTAL
+  XX =   136.1006  XY =     0.7807  XZ =     0.7050
+  YX =     0.7840  YY =   136.0413  YZ =     0.7976
+  ZX =     0.6971  ZY =     0.7981  ZZ =   136.0793
+  ISOTROPY =     136.0738  ANISOTROPY =       2.2815
+    18Ne  Ne        12.557230       0.000000       4.185743
+ SIGMA TOTAL
+  XX =   136.0744  XY =     0.7946  XZ =     0.7015
+  YX =     0.8010  YY =   136.0388  YZ =     0.7784
+  ZX =     0.7006  ZY =     0.7738  ZZ =   136.0971
+  ISOTROPY =     136.0701  ANISOTROPY =       2.2752
+    19Ne  Ne         0.000000       8.371487      -8.371487
+ SIGMA TOTAL
+  XX =   136.3467  XY =     0.8764  XZ =     0.8744
+  YX =     0.8960  YY =   136.3912  YZ =     0.8712
+  ZX =     0.8717  ZY =     0.8594  ZZ =   136.3115
+  ISOTROPY =     136.3498  ANISOTROPY =       2.6254
+    20Ne  Ne         4.185743      12.557230      -8.371487
+ SIGMA TOTAL
+  XX =   136.1006  XY =     0.7743  XZ =     0.7002
+  YX =     0.7751  YY =   136.0414  YZ =     0.8070
+  ZX =     0.7048  ZY =     0.7979  ZZ =   136.0779
+  ISOTROPY =     136.0733  ANISOTROPY =       2.2799
+    21Ne  Ne         0.000000       4.185743      -4.185743
+ SIGMA TOTAL
+  XX =   136.3544  XY =     0.8871  XZ =     0.8818
+  YX =     0.9000  YY =   136.3935  YZ =     0.8731
+  ZX =     0.8778  ZY =     0.8659  ZZ =   136.3173
+  ISOTROPY =     136.3551  ANISOTROPY =       2.6437
+    22Ne  Ne         4.185743       8.371487      -4.185743
+ SIGMA TOTAL
+  XX =   136.0717  XY =     0.8107  XZ =     0.7245
+  YX =     0.8095  YY =   136.0353  YZ =     0.8220
+  ZX =     0.7170  ZY =     0.8288  ZZ =   136.1145
+  ISOTROPY =     136.0739  ANISOTROPY =       2.3567
+    23Ne  Ne         8.371487      12.557230      -4.185743
+ SIGMA TOTAL
+  XX =   136.0961  XY =     0.7781  XZ =     0.7030
+  YX =     0.7824  YY =   136.0406  YZ =     0.8000
+  ZX =     0.7072  ZY =     0.7975  ZZ =   136.0853
+  ISOTROPY =     136.0740  ANISOTROPY =       2.2843
+    24Ne  Ne         0.000000       0.000000       0.000000
+ SIGMA TOTAL
+  XX =   136.3301  XY =     0.8596  XZ =     0.8684
+  YX =     0.8721  YY =   136.4061  YZ =     0.8551
+  ZX =     0.8689  ZY =     0.8405  ZZ =   136.3395
+  ISOTROPY =     136.3585  ANISOTROPY =       2.5828
+    25Ne  Ne         4.185743       4.185743       0.000000
+ SIGMA TOTAL
+  XX =   136.0990  XY =     0.8079  XZ =     0.7013
+  YX =     0.8181  YY =   136.0220  YZ =     0.8009
+  ZX =     0.7047  ZY =     0.7949  ZZ =   136.0643
+  ISOTROPY =     136.0618  ANISOTROPY =       2.3144
+    26Ne  Ne         8.371487       8.371487       0.000000
+ SIGMA TOTAL
+  XX =   136.0721  XY =     0.7911  XZ =     0.6940
+  YX =     0.7986  YY =   136.0378  YZ =     0.7825
+  ZX =     0.7057  ZY =     0.7768  ZZ =   136.0958
+  ISOTROPY =     136.0686  ANISOTROPY =       2.2747
+    27Ne  Ne         8.371487       4.185743       4.185743
+ SIGMA TOTAL
+  XX =   136.1041  XY =     0.7800  XZ =     0.7101
+  YX =     0.7739  YY =   136.0409  YZ =     0.7989
+  ZX =     0.7120  ZY =     0.8049  ZZ =   136.0819
+  ISOTROPY =     136.0756  ANISOTROPY =       2.2901
